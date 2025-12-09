@@ -24,6 +24,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Set PYTHONPATH so pytest can import app package
+        run: echo "PYTHONPATH=." >> $GITHUB_ENV
+
       - name: Run tests
         run: |
           pytest
